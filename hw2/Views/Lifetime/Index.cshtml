@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "Жизненные циклы DI";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Демонстрация Lifetime в Dependency Injection</h1>
+    <p class="lead">Обновите страницу (F5), чтобы увидеть, какие ID меняются, а какие остаются прежними.</p>
+</div>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card border-primary mb-3">
+            <div class="card-header bg-primary text-white">Transient</div>
+            <div class="card-body">
+                <h5 class="card-title">Новый при каждом запросе объекта</h5>
+                <p class="card-text text-monospace" style="font-size: 0.8rem;">@ViewBag.Transient</p>
+                <small class="text-muted">Всегда меняется при обновлении.</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-success mb-3">
+            <div class="card-header bg-success text-white">Scoped</div>
+            <div class="card-body">
+                <h5 class="card-title">Один на весь HTTP-запрос</h5>
+                <p class="card-text text-monospace" style="font-size: 0.8rem;">@ViewBag.Scoped</p>
+                <small class="text-muted">Меняется только при новом запросе страницы.</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-danger mb-3">
+            <div class="card-header bg-danger text-white">Singleton</div>
+            <div class="card-body">
+                <h5 class="card-title">Один на всё время работы приложения</h5>
+                <p class="card-text text-monospace" style="font-size: 0.8rem;">@ViewBag.Singleton</p>
+                <small class="text-muted">Не меняется, пока сервер не перезагрузится.</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4 p-3 bg-light border">
+    <h4>Как проверить результат:</h4>
+    <ul>
+        <li><strong>Простое обновление (F5):</strong> Singleton останется прежним, Scoped и Transient изменятся.</li>
+        <li><strong>Двойное внедрение:</strong> Чтобы увидеть «магию» Scoped, можно внедрить `IScopedService` дважды (например, в контроллер и в какой-нибудь другой сервис, вызванный в этом же методе). В рамках одного запроса их ID будут <strong>идентичны</strong>, в то время как Transient выдаст разные значения даже в одном запросе.</li>
+    </ul>
+</div>
